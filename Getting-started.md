@@ -17,9 +17,6 @@ You can then copy-paste those credentials into their respective inputs, and you'
 ## Page queue
 The page queue is the queue of pages to "work" on, i.e. the pages that will be processed by the code in the **Code** tab and be reviewed in the **Review** tab. It can either be manually created, or generated using the [queue generator](#Queue_generator).
 
-### Process ahead?
-At the top of the queue generator is the **process ahead?** toggle. Pillbug will always fetch upcoming pages in the queue and run the [skip graph](#Skip_graph), with **process ahead?** enabled, it will also run the [process graph](#Process_graph), meaning that reviewing edits will be slightly faster in some cases.
-
 ## Queue generator
 Queue generation relies on the Action API, and as such you need to be logged in. Results are capped at about 5,000 titles per generation; extra matches are truncated.
 
@@ -63,6 +60,9 @@ Full wiki search. See the [CirrusSearch help page](https://www.mediawiki.org/wik
 
 ### Namespace
 The **Namespace** list filters queue generator results to the namespaces you select. Click to toggle; selected namespaces stay highlighted.
+
+### Process ahead?
+At the top of the queue generator is the **process ahead?** toggle. Pillbug will always fetch upcoming pages in the queue and run the [skip graph](#Skip_graph), with **process ahead?** enabled, it will also run the [process graph](#Process_graph), meaning that reviewing edits will be slightly faster in some cases.
 
 ## Nodepacks
 **Nodepacks** are installable bundles of graph nodes (extra building blocks for the **Code** tab), beyond Pillbug's defaults. Packs are typically installed once per browser; as they persist across reloads. After installing, switch to **Code** to place the new nodes in the process/skip graphs. If a pack fails to load, the Config column will show an error.
