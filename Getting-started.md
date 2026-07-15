@@ -171,9 +171,26 @@ The process graph is the edit itself, building a new wikitext string from the ti
 
 | Result | Behavior |
 |--------|----------|
-| **`ContentAfter` equals `Content`** | No-op. Treated like an automatic skip for queue purposes (no review UI for that page). |
+| **`ContentAfter` equals `Content`** | Page will be skipped. |
 | **`ContentAfter` differs** | The page is offered in **Review** as a diff (`before` = `Content`, `after` = `ContentAfter`) for Save / Skip / etc. |
 | **`ContentAfter` missing or not a string** | Error: *Process graph did not return ContentAfter string* - page dropped from the queue in a batch, same class of failure as other graph errors. |
 | **Node / runtime errors** | Prefixed *Process graph: ...*; page dropped from the queue in a batch. |
 
 Wire the graph so a string always reaches **`ContentAfter`** on paths you care about. An empty or incomplete graph that never produces `ContentAfter` will error rather than "do nothing."
+
+## Review
+
+The **Review** tab is where you inspect each proposed edit as a diff, then save, skip, or undo. You need to be logged in to start a review run or to save / undo. You can still open the tab and look at past log entries while logged out.
+
+### Review log
+
+Below the controls is a list of recent outcomes (newest first). Each row shows the page title, a status chip, and a timestamp.
+
+| Status | Meaning |
+|--------|---------|
+| **applied** | Saved to the wiki |
+| **skipped** | You pressed Skip, or the page was automatically skipped |
+| **undone** | A previously applied edit was reverted via Undo |
+| **pending** | Reserved for entries that are neither applied, skipped, nor undone |
+
+Click a log row to load that page’s stored `before` / `after` into the diff. Selecting an applied entry (not yet undone) switches the primary button to undo.
