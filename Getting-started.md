@@ -18,7 +18,7 @@ You can then copy-paste those credentials into their respective inputs, and you'
 
 ## Page queue
 
-The page queue is the queue of pages to "work" on, i.e. the pages that will be processed by the code in the **Code** tab and be reviewed in the **Review** tab. It can either be manually created, or generated using the [queue generator](#Queue_generator).
+The page queue is the queue of pages to "work" on, i.e. the pages that will be processed by the code in the **Code** tab and be reviewed in the **Review** tab. It can either be manually created, or generated using the [queue generator](#Queue-generator).
 
 ## Queue generator
 
@@ -40,7 +40,7 @@ Select at least one of those types.
 
 Pages that link to a given title.
 
-- **wikilinks** - pages that link to the target, see also [Help:Links](https://www.mediawiki.org/wiki/Help:Links#Internal_links)
+- **wikilinks** - pages that link to the target, see also [Help:Links](https://www.mediawiki.org/wiki/Help:Links#Internal-links)
 - **transclusions** - pages that [transclude](https://www.mediawiki.org/wiki/Transclusion) the target
 - **file usage** - pages that use the file (target is treated as `File:...` if needed)
 
@@ -73,7 +73,7 @@ The **Namespace** list filters queue generator results to the namespaces you sel
 
 ### Process ahead?
 
-At the top of the queue generator is the **process ahead?** toggle. Pillbug will always fetch upcoming pages in the queue and run the [skip graph](#Skip_graph), with **process ahead?** enabled, it will also run the [process graph](#Process_graph), meaning that reviewing edits will be slightly faster in some cases.
+At the top of the queue generator is the **process ahead?** toggle. Pillbug will always fetch upcoming pages in the queue and run the [skip graph](#Skip-graph), with **process ahead?** enabled, it will also run the [process graph](#Process-graph), meaning that reviewing edits will be slightly faster in some cases.
 
 ## Nodepacks
 
@@ -82,7 +82,7 @@ A template nodepack is available [here](https://github.com/nodish/template).
 
 ## Code
 
-The **Code** tab holds two [nodish](https://github.com/nodish/core) graphs that run on each page from the [page queue](#Page_queue): the **skip graph** and the **process graph**. Both receive the same inputs for a page; they differ in what they return and when they run.
+The **Code** tab holds two [nodish](https://github.com/nodish/core) graphs that run on each page from the [page queue](#Page-queue): the **skip graph** and the **process graph**. Both receive the same inputs for a page; they differ in what they return and when they run.
 
 <details>
 <summary>NodeViewer controls</summary>
@@ -157,7 +157,7 @@ When reviewing, Pillbug evaluates pages in this order:
 | Port | Type | Notes |
 |------|------|---------|
 | **Skip** | boolean | Whether to skip or not. |
-The Skip graph is entirely optional; however with complicated [process graphs](#Process_graph), it can significantly speed up reviewing. Most of the filtering should already have been done during queue generation, however for hard-to-filter-for edge cases, e.g. if an article uses a template but not the specific parameter needing to be replaced, the skip graph will be useful.
+The Skip graph is entirely optional; however with complicated [process graphs](#Process-graph), it can significantly speed up reviewing. Most of the filtering should already have been done during queue generation, however for hard-to-filter-for edge cases, e.g. if an article uses a template but not the specific parameter needing to be replaced, the skip graph will be useful.
 
 If `Skip` is `true`, processing for that page will be aborted, removing it from the queue and logging it as skipped. Errors in the skip graph (node failures, type errors, etc.) are treated as a hard failure for that page: the page is dropped from the queue and an error is surfaced (prefixed like `Skip graph: …`). They are not shown as a normal "skip."
 
