@@ -1,20 +1,66 @@
-Pillbug is composed of 3 tabs: **Config**, **Code**, and **Review**. You can switch between tabs using the navbar on the top right.
+Pillbug is composed of 3 tabs: **Config**, **Code**, and **Review**. You can switch between tabs using the navbar on the top right. At the bottom of every sidebar is the **project** bar (name + Save / Save copy or Load); on **Config**, a projects list fills the space under login.
 
 # Config
 
-Config is where you can log in, install nodepacks, and decide what pages you will edit, either by manually typing out a list, or by using the generator functionality.
+Config is where you log in, manage saved projects, install nodepacks, and decide what pages you will edit—either by manually typing a list, or by using the generator.
 
 <details>
-<summary>Logging in / creating a BotPassword</summary>
-Currently, Pillbug only supports BotPasswords as a login method, however OAuth is planned for future updates. To obtain a BotPassword, visit Special:BotPasswords on the MediaWiki instance you'll use Pillbug on. (Remember to also set the Wiki origin to that). For example, to create a BotPassword on English Wikipedia, I would go to https://en.wikipedia.org/wiki/Special:BotPasswords, type in a name in the "Create a new bot password" prompt, and give it the "High-volume (bot) access," "Edit existing pages," and optionally the "Edit protected pages" grants.
+<summary>Logging in</summary>
+
+Pillbug supports **OAuth** when the Toolforge (or other) deployment has OAuth configured, and **BotPasswords** otherwise. Set **Wiki origin** to the MediaWiki site you want to edit (e.g. `https://en.wikipedia.org`) before logging in.
+
+### OAuth
+
+If you see **OAuth Login**, use that. You’ll be sent to the wiki to authorize the app, then returned to Pillbug already logged in. Use **Logout** when you’re done. On English Wikipedia, access may still require being allowed on AWB’s CheckPage after OAuth succeeds.
+
+### BotPassword
+
+If you see username and password fields instead, create a BotPassword on the wiki: visit `Special:BotPasswords` on that MediaWiki instance. For English Wikipedia: https://en.wikipedia.org/wiki/Special:BotPasswords — create a bot password with at least **High-volume (bot) access**, **Edit existing pages**, and optionally **Edit protected pages**.
 <p align="center"><img height="300" src="https://github.com/user-attachments/assets/08b699d3-a75a-4881-aedf-d788ad149a88" /></p>
-Once you've assigned your grants, you can press the "Create" button at the bottom of the page. You'll be brought to a page, like the one below, that has your BotPassword credentials.
+After **Create**, copy the credentials into Pillbug’s username and bot-password fields and press **Login**. The bot password is not stored in the browser.
 <p align="center"><img height="300" src="https://github.com/user-attachments/assets/d5592f5a-21f0-426e-9592-0d312edf274a" /></p>
-You can then copy-paste those credentials into their respective inputs, and you'll be logged in.
 <p align="center">
 <img height="300" src="https://github.com/user-attachments/assets/76918d8f-f987-439c-9934-413f746d14e5" />
 </p>
 </details>
+
+## Projects
+
+A **project** is a named snapshot of your workspace stored in the browser (IndexedDB): process and skip graphs, page queue, generator settings, wiki origin / username / prefetch mode, and the Review edit summary. Extension packs and login sessions are **not** inside a project (packs stay installed separately; you still log in after loading).
+
+### Project bar (every tab)
+
+At the bottom of the sidebar:
+
+| Control | Behavior |
+|---------|----------|
+| **Name** | Editable current project name |
+| **Save** | Overwrite that name with the current workspace |
+| **Save copy** | Save under a new name derived from the current one (see [Save copy mode](#Save-copy-mode)). Shown when the name field matches the last loaded/saved project |
+| **Load** | Load the typed name from storage. Replaces **Save copy** when you’ve edited the name away from the current project |
+
+### Projects list (Config sidebar)
+
+Under login on Config:
+
+- **Search** filters the list by name.
+- Click a row to **load** that project.
+- Per row: **Export** (single JSON) and **Delete**.
+- **Import** accepts one project `.json`, or a `.zip` of many project JSONs.
+- **Export all** downloads a zip of every saved project.
+- **Delete all** removes every project after confirm.
+
+### Save copy mode
+
+Also on Config. Controls how **Save copy** names the new project:
+
+| Mode | New name |
+|------|----------|
+| **Timestamp** | `{name}_{UTC timestamp}` (default) |
+| **Incremental** | `{name}_1`, `{name}_2`, … |
+| **Append “copy”** | `{name} copy`, then `{name} copy 2`, … |
+
+Use Save copy as lightweight versioning before risky graph or queue changes.
 
 ## Page queue
 
@@ -73,7 +119,7 @@ The **Namespace** list filters queue generator results to the namespaces you sel
 
 ### Process ahead?
 
-At the top of the queue generator is the **process ahead?** toggle. Pillbug will always fetch upcoming pages in the queue and run the [skip graph](#Skip-graph), with **process ahead?** enabled, it will also run the [process graph](#Process-graph), meaning that reviewing edits will be slightly faster in some cases.
+At the top of the queue generator is the **process ahead?** toggle. Pillbug will always fetch upcoming pages in the queue and run the [skip graph](#Skip-graph); with **process ahead?** enabled, it will also run the [process graph](#Process-graph), meaning that reviewing edits will be slightly faster in some cases.
 
 ## Nodepacks
 
@@ -182,6 +228,8 @@ Wire the graph so a string always reaches **`ContentAfter`** on paths you care a
 
 The **Review** tab is where you inspect each proposed edit as a diff, then save, skip, or undo. You need to be logged in to start a review run or to save / undo. You can still open the tab and look at past log entries while logged out.
 
+Controls include an **edit summary**, optional **Minor edit**, **Start** / **Stop** for the batch, **Save** (or **Undo** when an applied log entry is selected), and **Skip**. Skip is disabled while you’re viewing a historical log entry (not the live queue item).
+
 ### Review log
 
 Below the controls is a list of recent outcomes (newest first). Each row shows the page title, a status chip, and a timestamp.
@@ -193,4 +241,4 @@ Below the controls is a list of recent outcomes (newest first). Each row shows t
 | **undone** | A previously applied edit was reverted via Undo |
 | **pending** | Reserved for entries that are neither applied, skipped, nor undone |
 
-Click a log row to load that page’s stored `before` / `after` into the diff. Selecting an applied entry (not yet undone) switches the primary button to undo.
+Click a log row to load that page’s stored `before` / `after` into the diff. Selecting an applied entry (not yet undone) switches the primary button to **Undo**. Click the **same** selected row again to clear the selection and return to the live queue review.
